@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{width:290px;padding:12px;font-family:-apple-system,"Microsoft YaHei",sans-serif;background:#fff;color:#333;font-size:13px}
+    .h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .h img{width:20px;height:20px}
+    .h h1{font-size:14px;font-weight:700;color:#2C3E50;flex:1}
+    .h .c{font-size:11px;color:#999}
+    .tip{text-align:center;padding:24px 0 14px;color:#ccc;font-size:12px;line-height:1.9}
+    .tip b{color:#E67E22}
+    .acts{display:flex;gap:6px;margin-bottom:8px}
+    .acts button{flex:1;padding:8px 0;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .15s}
+    .acts button:disabled{opacity:.35;cursor:default}
+    .acts button:not(:disabled):hover{opacity:.85}
+    .btn-all{background:#27AE60;color:#fff}
+    .btn-clr{background:#E74C3C;color:#fff}
+    .item{display:flex;align-items:flex-start;gap:6px;padding:6px;margin-bottom:4px;border-radius:6px;background:#fafafa;border-left:4px solid #ddd;font-size:12px;line-height:1.5}
+    .item:hover{background:#f3f3f3}
+    .item .t{flex:1;min-width:0;word-break:break-all}
+    .item .s{display:block;font-size:10px;color:#aaa;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .item .a{display:flex;gap:2px;flex-shrink:0}
+    .item .a button{background:none;border:none;cursor:pointer;font-size:13px;padding:2px 4px;border-radius:4px;line-height:1}
+    .item .a .c1{color:#27AE60}
+    .item .a .c1:hover{background:#e8f5e9}
+    .item .a .d{color:#ccc}
+    .item .a .d:hover{color:#E74C3C;background:#fdecea}
+    /* 白名单 */
+    .wl{padding:6px 8px;margin-bottom:6px;background:#f7f9fc;border-radius:6px;font-size:12px}
+    .wl-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+    .wl-domain{color:#555;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+    .wl-badge{font-size:10px;padding:1px 6px;border-radius:8px;background:#e8e8e8;color:#888;flex-shrink:0}
+    .wl-badge.on{background:#e8f5e9;color:#27AE60}
+    .wl-acts{display:flex;gap:4px;align-items:center}
+    .wl-acts .btn-session,.wl-acts .btn-wl,.wl-acts .btn-rm{flex:1;padding:5px 0;border:none;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;transition:opacity .15s}
+    .wl-acts .btn-session{background:#3498DB;color:#fff}
+    .wl-acts .btn-session:hover{opacity:.85}
+    .wl-acts .btn-wl{background:#F39C12;color:#fff}
+    .wl-acts .btn-wl:hover{opacity:.85}
+    .wl-acts .btn-rm{flex:0;padding:5px 10px;background:none;color:#E74C3C;border:1px solid #E74C3C}
+    .wl-acts .btn-rm:hover{background:#fdecea}
+    .wl-ok{font-size:11px;color:#27AE60;flex:1}
+    /* 标签管理 */
+    .tags{padding:6px 8px;margin-bottom:6px;background:#f7f9fc;border-radius:6px;font-size:12px}
+    .tags-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+    .tags-h span{color:#555;font-weight:600;font-size:12px;flex:1}
+    .tags-h .tag-cnt{font-size:10px;color:#999}
+    .tags-list{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}
+    .tags-list .tag-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:8px;font-size:11px;background:#e8e8e8;color:#555}
+    .tags-list .tag-chip .tag-del{background:none;border:none;cursor:pointer;font-size:11px;color:#999;padding:0;line-height:1}
+    .tags-list .tag-chip .tag-del:hover{color:#E74C3C}
+    .tags-input-row{display:flex;gap:4px}
+    .tags-input-row input{flex:1;padding:4px 8px;border:1px solid #ddd;border-radius:5px;font-size:11px;outline:none}
+    .tags-input-row input:focus{border-color:#F39C12}
+    .tags-input-row button{padding:4px 10px;border:none;border-radius:5px;background:#F39C12;color:#fff;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+    .tags-input-row button:hover{opacity:.85}
+    .tags-empty{font-size:11px;color:#ccc;text-align:center;padding:4px 0}
+    /* Inbox 入口 */
+    .inbox-entry{margin-bottom:8px}
+    .inbox-link{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:linear-gradient(135deg,#fef6e7,#fdf2e0);text-decoration:none;transition:all .12s;border:1px solid #f5e6c8}
+    .inbox-link:hover{background:linear-gradient(135deg,#fce8c8,#fbe3bf);border-color:#e8d4a8}
+    .inbox-icon{font-size:16px}
+    .inbox-label{font-size:13px;font-weight:600;color:#C67A00;flex:1}
+    .inbox-badge{font-size:11px;background:#F39C12;color:#fff;padding:1px 9px;border-radius:10px;font-weight:600;min-width:22px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="h">
+    <img src="icon48.png" alt="">
+    <h1>PasteNow-简洁标记</h1>
+    <span class="c" id="countL"></span>
+  </div>
+
+  <!-- Inbox 入口 -->
+  <div class="inbox-entry" id="inboxEntry">
+    <a href="#" id="inboxLink" class="inbox-link">
+      <span class="inbox-icon">📥</span>
+      <span class="inbox-label">Inbox</span>
+      <span class="inbox-badge" id="inboxBadge">0</span>
+    </a>
+  </div>
+
+  <!-- 白名单区域 -->
+  <div class="wl" id="wlSection">
+    <div class="wl-row">
+      <span class="wl-domain" id="domainLabel"></span>
+      <span class="wl-badge" id="domainBadge"></span>
+    </div>
+    <div class="wl-acts" id="wlActions">
+      <button class="btn-session" id="sessionBtn">📋 仅当前使用</button>
+      <button class="btn-wl" id="whitelistBtn">⭐ 允许一直使用</button>
+    </div>
+    <div class="wl-acts" id="wlRemove" style="display:none">
+      <span class="wl-ok">✅ 已加入白名单</span>
+      <button class="btn-rm" id="removeBtn">移除</button>
+    </div>
+  </div>
+
+  <!-- 标签管理 -->
+  <div class="tags" id="tagSection">
+    <div class="tags-h">
+      <span>🏷️ 预设标签</span>
+      <span class="tag-cnt" id="tagCount">0 个</span>
+    </div>
+    <div class="tags-list" id="tagList"></div>
+    <div class="tags-input-row">
+      <input type="text" id="tagInput" placeholder="输入标签名，回车添加" maxlength="15">
+      <button id="tagAddBtn">+ 添加</button>
+    </div>
+  </div>
+
+  <div class="acts">
+    <button class="btn-all" id="copyBtn" disabled>📋 复制全部</button>
+    <button class="btn-clr" id="clearBtn" disabled>清除</button>
+  </div>
+  <div class="tip" id="emptyTip">
+    选中文字 → 自动弹出标记工具栏<br>
+    点 <b>颜色圆点</b> 高亮 · 点 <b>📋</b> 复制
+  </div>
+  <div id="listCon"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

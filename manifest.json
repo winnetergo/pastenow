@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "PasteNow-简洁标记",
+  "version": "1.3",
+  "description": "选中文字即弹标记栏 · 多彩高亮与 Markdown 复制。Select text → highlight with colors → copy as Markdown. 简洁·快速·直观。",
+  "permissions": ["contextMenus", "clipboardWrite", "storage", "activeTab", "session"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
